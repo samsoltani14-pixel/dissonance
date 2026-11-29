@@ -1,0 +1,120 @@
+/* Two colors only: no greys, no opacity. Hierarchy comes from weight,
+   inversion and space. Print swaps the two. */
+:root {
+  --bg: #000;
+  --fg: #fff;
+  color-scheme: dark;
+  scrollbar-color: var(--fg) var(--bg);
+}
+
+/* :root is left out so a host page's safe-area padding on it survives. */
+body, body * { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  max-width: calc(76ch + 48px);
+  margin: 0 auto;
+  padding-block: 24px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection { background: var(--fg); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+
+header { display: flex; justify-content: space-between; margin-bottom: 72px; }
+header a { padding: 10px 0; }
+header a:first-child { font-weight: 700; text-decoration: none; }
+
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { background: var(--fg); color: var(--bg); }
+
+h1 { max-width: 34ch; margin-bottom: 24px; font-size: 1.5rem; line-height: 1.35; text-wrap: balance; }
+h2 { margin: 56px 0 16px; font-size: 1rem; }
+p, main ul { max-width: 66ch; margin-bottom: 16px; }
+main ul { list-style: none; }
+main li { padding-left: 2ch; margin-bottom: 8px; text-indent: -2ch; }
+main li::before { content: "- "; }
+.ref { overflow-wrap: anywhere; }
+
+button {
+  min-height: 44px;
+  padding: 8px 2ch;
+  border: 1px solid var(--fg);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.primary, button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+button.primary { font-weight: 700; }
+button:active { background: var(--fg); color: var(--bg); }
+@media (hover: hover) {
+  button:hover { background: var(--fg); color: var(--bg); }
+  button.primary:hover { background: var(--bg); color: var(--fg); }
+}
+.save-status:not(:empty) { margin-top: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* Question */
+.status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3ch; margin-bottom: 40px; }
+.bar { white-space: pre; }
+.question { max-width: none; min-height: 6.75em; margin-bottom: 16px; }
+.question span { display: block; text-wrap: pretty; }
+.stem { max-width: 60ch; margin-bottom: 12px; font-size: 1rem; font-weight: 400; line-height: 1.5; }
+.statement { max-width: 40ch; }
+.options button { display: block; width: 100%; max-width: 44ch; border-color: transparent; }
+.options b { margin-right: 2ch; }
+.prompt { margin: 20px 0 0; padding-left: 2ch; }
+.cursor { display: inline-block; width: 1ch; height: 1.15em; background: var(--fg); vertical-align: text-bottom; }
+@media (hover: none) { .prompt { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cursor { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { visibility: hidden; } }
+}
+
+/* Results */
+.index { margin-bottom: 8px; font-size: 1rem; font-weight: 400; max-width: none; }
+.index strong { display: block; font-size: 4rem; line-height: 1.15; }
+.ruler { margin: 16px 0 24px; font: inherit; line-height: 1.3; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 6px 2ch 6px 0; text-align: left; font-weight: 400; white-space: nowrap; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { border-bottom: 1px solid var(--fg); font-weight: 700; vertical-align: bottom; }
+.num { text-align: right; }
+.plot { letter-spacing: .2ch; }
+.legend { margin-top: 16px; }
+.flag { padding: 12px 2ch; border: 1px solid var(--fg); }
+.formula { margin: 0 0 16px; font: inherit; white-space: pre-wrap; }
+
+@media (max-width: 720px) {
+  body {
+    padding-block: 12px 32px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  header { margin-bottom: 32px; }
+  h1 { font-size: 1.25rem; }
+  .question { min-height: 11em; }
+  .status { margin-bottom: 24px; }
+  .wide { display: none; }
+  .plot { letter-spacing: 0; }
+  table { font-size: .75rem; }
+  th, td { padding-right: 1ch; }
+}
+
+@media print {
+  :root { --bg: #fff; --fg: #000; color-scheme: light; }
+  header a:last-child, .actions { display: none; }
+  header { margin-bottom: 24px; }
+  h2 { margin-top: 28px; break-after: avoid; }
+  tr, li { break-inside: avoid; }
+}
